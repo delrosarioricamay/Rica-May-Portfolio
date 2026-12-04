@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rica May N. Del Rosario — Computer Science student at Catanduanes State University. Explore her skills, academic projects, and creative journey.">
+  <meta name="theme-color" content="#11100f">
+  <title>Rica May N. Del Rosario | Portfolio</title>
+
+  <style>
+
+    :root {
+      --orange: #e87945;
+      --orange-light: #f09a70;
+      --cream: #f4eee5;
+      --dark: #11100f;
+      --gray: #a9a097;
+      --border: rgba(255,255,255,.11);
+      --card: rgba(255,255,255,.045);
+      --header: rgba(17,16,15,.82);
+      --surface: #191715;
+      --text: #f4eee5;
+      --shadow: 0 20px 50px rgba(39, 23, 23, 0.25);
+    }
+
+    body.light {
+      --dark: #f4eee5;
+      --text: #1b1917;
+      --gray: #6c6259;
+      --border: rgba(40,32,24,.16);
+      --card: rgba(255,255,255,.65);
+      --header: rgba(244,238,229,.88);
+      --surface: #fffaf3;
+      --shadow: 0 20px 50px rgba(70,50,30,.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+    body, button, input, textarea { font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    img { max-width: 100%; display: block; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--orange-light); outline-offset: 4px; }
+    ::selection { background: var(--orange); color: #17110d; }
+
+    .skip-link {
+      position: fixed; top: -60px; left: 15px; z-index: 3000;
+      padding: 10px 15px; background: var(--orange); color: #17110d;
+      border-radius: 6px; font-weight: 700;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .background-grid {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size: 45px 45px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    body.light .background-grid {
+      background-image:
+        linear-gradient(rgba(50,35,20,.045) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(50,35,20,.045) 1px,transparent 1px);
+    }
+    .orb {
+      position: fixed; width: 380px; height: 380px; border-radius: 50%;
+      background: rgba(232,121,69,.13); filter: blur(80px);
+      z-index: -2; top: 10%; right: -120px; pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb.two {
+      width: 250px; height: 250px; left: -100px; top: 60%;
+      background: rgba(240,154,112,.09); animation-delay: 2s;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: var(--header); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 1150px; height: 75px; margin: auto; padding: 0 25px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative;
+    }
+    .logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -1px; }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: .88rem; color: var(--gray); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-actions { display: flex; gap: 10px; }
+    .icon-btn, .menu-btn {
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+      display: inline-grid; place-items: center; font-size: 1.05rem;
+    }
+    .menu-btn { display: none; }
+
+    main section { max-width: 1150px; margin: auto; padding: 100px 25px; }
+    .eyebrow {
+      color: var(--orange); font-family: monospace; font-size: .9rem;
+      margin-bottom: 15px; letter-spacing: .04em;
+    }
+    .section-title {
+      font-size: clamp(2rem,5vw,3.5rem); letter-spacing: -2px;
+      line-height: 1.12; margin-bottom: 15px;
+    }
+    .section-description { color: var(--gray); max-width: 650px; margin-bottom: 42px; }
+
+    .hero {
+      min-height: 100vh; padding-top: 135px; display: grid;
+      grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(3.5rem,8vw,7rem); line-height: .94;
+      letter-spacing: -7px; margin-bottom: 25px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero-subtitle { font-size: 1.2rem; color: var(--gray); max-width: 570px; margin-bottom: 30px; }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 21px; border-radius: 7px; border: 1px solid var(--orange);
+      transition: transform .25s, background .25s; font-weight: 700;
+    }
+    .btn.primary { background: var(--orange); color: #17110d; }
+    .btn.secondary { color: var(--orange-light); }
+    .btn:hover { transform: translateY(-3px); }
+
+    .visual { position: relative; }
+    .photo-frame {
+      width: 300px; height: 360px; margin: auto; padding: 12px;
+      border: 1px solid rgba(232,121,69,.55); transform: rotate(3deg);
+      background: #191715; box-shadow: 25px 25px 0 rgba(232,121,69,.1);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-label {
+      position: absolute; bottom: -30px; left: 20px; background: var(--orange);
+      color: #18110d; padding: 8px 14px; font-family: monospace; font-size: .8rem;
+      transform: rotate(-4deg);
+    }
+    .terminal {
+      position: absolute; width: 270px; right: -35px; bottom: -65px;
+      background: #1b1918; color: #eee5d8; border: 1px solid #39332e;
+      border-radius: 10px; padding: 17px; box-shadow: var(--shadow);
+      font-family: monospace; font-size: .78rem;
+    }
+    .terminal-top { display: flex; gap: 6px; margin-bottom: 15px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #777; }
+    .code-orange { color: #f09a70; }
+    .code-gray { color: #aaa096; }
+
+    .about-box, .contact-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 35px;
+    }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+    .quote {
+      border-left: 3px solid var(--orange); padding-left: 20px;
+      font-family: Georgia,serif; font-size: 1.5rem; font-style: italic;
+      margin-bottom: 24px;
+    }
+    .about-copy p + p { margin-top: 18px; }
+    .info-list { display: grid; gap: 12px; }
+    .info-item {
+      display: flex; justify-content: space-between; gap: 15px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .info-item span:first-child { color: var(--gray); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 25px; border-radius: 14px; transition: transform .3s,border-color .3s;
+    }
+    .skill-card:hover { transform: translateY(-6px); border-color: var(--orange); }
+    .skill-number { color: var(--orange); font-family: monospace; font-size: .8rem; }
+    .skill-card h3 { margin: 20px 0 10px; }
+    .skill-card p { color: var(--gray); font-size: .92rem; }
+
+    .timeline { border-left: 1px solid var(--orange); margin-left: 8px; padding-left: 28px; display: grid; gap: 25px; }
+    .timeline-item { position: relative; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    .timeline-item::before {
+      content: ""; position: absolute; width: 11px; height: 11px;
+      border-radius: 50%; background: var(--orange); left: -35px; top: 28px;
+    }
+    .timeline-item small { color: var(--orange); font-family: monospace; }
+    .timeline-item p { color: var(--gray); margin-top: 7px; }
+
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .filter-btn {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      padding: 9px 15px; border-radius: 20px; cursor: pointer; transition: .2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--orange); color: #17110d; border-color: var(--orange); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 30px; min-height: 250px; transition: transform .3s,border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::after {
+      content: "</>"; position: absolute; right: 20px; bottom: 5px;
+      font-family: monospace; font-size: 5rem; color: rgba(232,121,69,.06);
+      pointer-events: none;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(232,121,69,.6); }
+    .project-card[hidden] { display: none; }
+    .project-type { font-family: monospace; color: var(--orange); font-size: .78rem; }
+    .project-card h3 { font-size: 1.4rem; margin: 16px 0 10px; }
+    .project-card p { color: var(--gray); font-size: .92rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .project-tags span { font-size: .7rem; border: 1px solid var(--border); padding: 5px 9px; border-radius: 5px; }
+
+    .learning-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .learning-item { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+    .learning-item strong { display: block; margin-bottom: 5px; }
+    .learning-item span { color: var(--gray); font-size: .9rem; }
+
+    .poetry { text-align: center; padding-top: 125px; padding-bottom: 125px; }
+    .poetry-mark { font-family: Georgia,serif; color: var(--orange); font-size: 4rem; line-height: 1; }
+    .poetry h2 {
+      font-family: Georgia,serif; font-size: clamp(2rem,5vw,4rem);
+      font-weight: 400; max-width: 800px; margin: auto; line-height: 1.2;
+    }
+    .poetry p { color: var(--gray); margin-top: 20px; }
+
+    .contact-box { padding: 50px; text-align: center; }
+    .contact-box h2 { font-size: clamp(2.5rem,6vw,5rem); letter-spacing: -3px; line-height: 1.1; }
+    .contact-box p { color: var(--gray); margin: 15px auto 30px; max-width: 600px; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .contact-links a { border: 1px solid var(--border); padding: 11px 17px; border-radius: 7px; transition: .2s; }
+    .contact-links a:hover { border-color: var(--orange); color: var(--orange); }
+
+    footer {
+      max-width: 1150px; margin: auto; padding: 30px 25px;
+      border-top: 1px solid var(--border); color: var(--gray);
+      display: flex; justify-content: space-between; gap: 12px; font-size: .8rem;
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease,transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .back-to-top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 900;
+      width: 46px; height: 46px; border: 1px solid var(--orange);
+      border-radius: 50%; background: var(--orange); color: #17110d;
+      font-size: 1.35rem; font-weight: 700; cursor: pointer;
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: .25s;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .menu-btn { display: inline-grid; }
+      .nav-links {
+        display: none; position: absolute; top: 75px; left: 0; width: 100%;
+        background: var(--surface); padding: 25px; flex-direction: column; gap: 18px;
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 85px; }
+      .hero h1 { letter-spacing: -4px; }
+      .hero-subtitle { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .visual { width: 90%; margin: auto; }
+      .terminal { right: -10px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .learning-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 550px) {
+      main section { padding: 75px 18px; }
+      nav { padding: 0 18px; height: 68px; }
+      .nav-links { top: 68px; }
+      .hero { padding-top: 115px; }
+      .hero h1 { font-size: clamp(3.4rem,15vw,4.5rem); }
+      .photo-frame { width: 245px; height: 300px; }
+      .terminal { width: 220px; font-size: .65rem; right: -15px; bottom: -75px; }
+      .skills-grid, .learning-grid { grid-template-columns: 1fr; }
+      .about-box, .contact-box { padding: 25px; }
+      .info-item { align-items: flex-start; flex-direction: column; gap: 2px; }
+      footer { flex-direction: column; }
+      .section-title { letter-spacing: -1px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important; animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="background-grid" aria-hidden="true"></div>
+  <div class="orb" aria-hidden="true"></div>
+  <div class="orb two" aria-hidden="true"></div>
+
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Rica portfolio home">RICA<span>.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#learning" class="nav-link">Learning</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Toggle theme">☼</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content reveal">
+        <div class="eyebrow">// HELLO, WORLD</div>
+        <h1>I'm<br>Rica <span>May.</span></h1>
+        <p class="hero-subtitle">A Computer Science student who enjoys turning ideas into code — and thoughts into poetry.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn primary">View My Work</a>
+          <a href="#contact" class="btn secondary">Contact Me →</a>
+        </div>
+      </div>
+
+      <div class="visual reveal">
+        <div class="photo-frame">
+          <!-- Keep profile.jpg beside this index.html file. -->
+          <img src="profile.jpg" alt="Portrait of Rica May N. Del Rosario" width="300" height="360">
+        </div>
+        <div class="photo-label">BSCS / STUDENT / CREATIVE</div>
+        <div class="terminal" aria-label="A small code-themed introduction">
+          <div class="terminal-top" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div><span class="code-gray">const</span> <span class="code-orange">rica</span> = {</div>
+          <div>&nbsp;&nbsp;name: <span class="code-orange">'Rica May'</span>,</div>
+          <div>&nbsp;&nbsp;course: <span class="code-orange">'BSCS'</span>,</div>
+          <div>&nbsp;&nbsp;passion: <span class="code-orange">'create'</span>,</div>
+          <div>&nbsp;&nbsp;hobby: <span class="code-orange">'poetry'</span></div>
+          <div>};</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="eyebrow reveal">// ABOUT ME</div>
+      <h2 class="section-title reveal">Code is logic.<br>Creativity is everything else.</h2>
+      <div class="about-box reveal">
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="quote">“Between lines of code, I find space for words.”</p>
+            <p>I am <strong>Rica May N. Del Rosario</strong>, a Bachelor of Science in Computer Science student at <strong>Catanduanes State University</strong>.</p>
+            <p>I am continuously developing my skills in programming, algorithms, data structures, object-oriented programming and web development.</p>
+            <p>I enjoy learning through practice, building projects, solving problems, and expressing creativity through poetry.</p>
+          </div>
+          <div class="info-list">
+            <div class="info-item"><span>Name</span><strong>Rica May N. Del Rosario</strong></div>
+            <div class="info-item"><span>Program</span><strong>BS Computer Science</strong></div>
+            <div class="info-item"><span>University</span><strong>Catanduanes State University</strong></div>
+            <div class="info-item"><span>Interest</span><strong>Programming & Web Development</strong></div>
+            <div class="info-item"><span>Hobby</span><strong>Writing Poetry</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS / LEARNING STACK -->
+    <section id="skills">
+      <div class="eyebrow reveal">// WHAT I LEARN</div>
+      <h2 class="section-title reveal">My learning stack.</h2>
+      <p class="section-description reveal">The subjects and technical areas that continue to shape my journey as a Computer Science student.</p>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><span class="skill-number">01 / PROGRAMMING</span><h3>C++ Programming</h3><p>Building programs, solving problems and practicing algorithmic thinking.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">02 / ALGORITHMS</span><h3>Data Structures & Algorithms</h3><p>Learning efficient ways to organize, process and search data.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">03 / DISCRETE MATH</span><h3>Discrete Structures 2</h3><p>Exploring mathematical structures, logic, counting and problem-solving techniques.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">04 / OOP</span><h3>Object-Oriented Programming</h3><p>Working with classes, objects, encapsulation, inheritance and polymorphism.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">05 / WEB</span><h3>Web Development</h3><p>Creating responsive and interactive websites using HTML, CSS and JavaScript.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">06 / MINDSET</span><h3>Continuous Learning</h3><p>Improving through experimentation, practice and new challenges.</p></article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="eyebrow reveal">// MY ACADEMIC JOURNEY</div>
+      <h2 class="section-title reveal">Education.</h2>
+      <p class="section-description reveal">My current academic path and the foundation for my continued learning.</p>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <small>UNDERGRADUATE STUDIES</small>
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p>Catanduanes State University</p>
+          <p>Studying programming, data structures and algorithms, discrete mathematics, object-oriented programming and web development.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="eyebrow reveal">// SELECTED WORK</div>
+      <h2 class="section-title reveal">Things I've worked on.</h2>
+      <p class="section-description reveal">A collection of academic projects, programming activities and creative work. Project links can be added when the corresponding work is published.</p>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="programming" aria-pressed="false">Programming</button>
+        <button class="filter-btn" type="button" data-filter="academic" aria-pressed="false">Academic</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card reveal" data-category="web">
+          <span class="project-type">01 / PORTFOLIO</span>
+          <h3>Personal Portfolio</h3>
+          <p>A responsive personal website designed to showcase my skills, projects and Computer Science journey.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </article>
+        <article class="project-card reveal" data-category="programming">
+          <span class="project-type">02 / OOP</span>
+          <h3>Object-Oriented Programming</h3>
+          <p>Programming activities focused on classes, objects, encapsulation, inheritance and polymorphism.</p>
+          <div class="project-tags"><span>C++</span><span>OOP</span></div>
+        </article>
+        <article class="project-card reveal" data-category="programming">
+          <span class="project-type">03 / DSA</span>
+          <h3>Data Structures & Algorithms</h3>
+          <p>Implementations and exercises involving searching, recursion, data organization and algorithmic problem solving.</p>
+          <div class="project-tags"><span>C++</span><span>Algorithms</span><span>Recursion</span></div>
+        </article>
+        <article class="project-card reveal" data-category="academic">
+          <span class="project-type">04 / DISCRETE</span>
+          <h3>Discrete Structures 2</h3>
+          <p>Academic exercises involving counting, logic, mathematical structures and problem-solving techniques.</p>
+          <div class="project-tags"><span>Logic</span><span>Counting</span><span>Mathematics</span></div>
+        </article>
+        <article class="project-card reveal" data-category="programming">
+          <span class="project-type">05 / PRACTICE</span>
+          <h3>C++ Programming Activities</h3>
+          <p>Programming exercises focused on developing logical thinking and computational problem solving.</p>
+          <div class="project-tags"><span>C++</span><span>Problem Solving</span></div>
+        </article>
+        <article class="project-card reveal" data-category="academic">
+          <span class="project-type">06 / RECURRENCE RELATIONS</span>
+          <h3>Recurrence Relations Study</h3>
+          <p>Coursework examples exploring recursive definitions and how recurrence relations describe algorithms such as factorial, Fibonacci and divide-and-conquer methods.</p>
+          <div class="project-tags"><span>Discrete Structures 2</span><span>Recursion</span><span>Algorithms</span></div>
+        </article>
+        <article class="project-card reveal" data-category="programming">
+          <span class="project-type">07 / DATA STRUCTURES</span>
+          <h3>Campus Parking Slot Registry</h3>
+          <p>A C++ programming exercise using a hash table with linear probing to practice parking, vehicle lookup, deletion and slot-status operations.</p>
+          <div class="project-tags"><span>C++</span><span>Hashing</span><span>Linear Probing</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CURRENTLY LEARNING -->
+    <section id="learning">
+      <div class="eyebrow reveal">// ALWAYS IMPROVING</div>
+      <h2 class="section-title reveal">Currently learning.</h2>
+      <p class="section-description reveal">Topics I am continuing to study and strengthen through coursework and practice.</p>
+      <div class="learning-grid">
+        <div class="learning-item reveal"><strong>C++ Programming</strong><span>Problem solving and implementation practice</span></div>
+        <div class="learning-item reveal"><strong>Web Development</strong><span>HTML structure, CSS styling and JavaScript interactions</span></div>
+        <div class="learning-item reveal"><strong>Data Structures</strong><span>Organizing and processing data efficiently</span></div>
+        <div class="learning-item reveal"><strong>Algorithms</strong><span>Recursion, searching, sorting and analysis</span></div>
+        <div class="learning-item reveal"><strong>Discrete Mathematics</strong><span>Logic, counting and recurrence relations</span></div>
+        <div class="learning-item reveal"><strong>Object-Oriented Programming</strong><span>Classes, objects and core OOP principles</span></div>
+      </div>
+    </section>
+
+    <!-- POETRY SIGNATURE -->
+    <section class="poetry" aria-label="Personal quote">
+      <div class="poetry-mark" aria-hidden="true">“</div>
+      <h2>I write algorithms to solve problems, and poems to understand them.</h2>
+      <p>— Rica May N. Del Rosario</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="eyebrow reveal">// LET'S CONNECT</div>
+      <div class="contact-box reveal">
+        <h2>Have an idea?<br>Let's build it.</h2>
+        <p>Whether it's a project, collaboration, programming discussion or simply a conversation, feel free to reach out.</p>
+        <div class="contact-links">
+          <a href="mailto:ricamayd349@gmail.com">Email ↗</a>
+          <a href="https://www.facebook.com/ricamay.delrosario.54" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <a href="https://github.com/delrosarioricamay" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="#home">Back to Home ↑</a>
+        </div>
+        <p style="font-size:.8rem;margin-bottom:0;">Thank you for visiting my portfolio.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Rica May N. Del Rosario</span>
+    <span>Built with code & creativity.</span>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+  <script>
+    /* =========================================================
+       JAVASCRIPT — THEME, MOBILE MENU, PROJECT FILTER,
+       SCROLL REVEAL, ACTIVE NAVIGATION AND BACK-TO-TOP
+    ========================================================= */
+
+    // THEME: remember the visitor's selected theme.
+    const themeBtn = document.getElementById("themeBtn");
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem("rica-portfolio-theme");
+    } catch (error) {
+      // The site still works if browser storage is unavailable.
+    }
+
+    if (savedTheme === "light") {
+      document.body.classList.add("light");
+    }
+
+    function updateThemeButton() {
+      const isLight = document.body.classList.contains("light");
+      themeBtn.textContent = isLight ? "☾" : "☼";
+      themeBtn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+    }
+    updateThemeButton();
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      try {
+        localStorage.setItem(
+          "rica-portfolio-theme",
+          document.body.classList.contains("light") ? "light" : "dark"
+        );
+      } catch (error) {
+        // Theme switching remains available for the current page session.
+      }
+      updateThemeButton();
+    });
+
+    // MOBILE NAVIGATION: open/close menu and close after choosing a link.
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation menu");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // PROJECT FILTER: show only cards matching the selected category.
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+
+        projectCards.forEach(card => {
+          const matches = selected === "all" || card.dataset.category === selected;
+          card.hidden = !matches;
+        });
+      });
+    });
+
+    // SCROLL REVEAL: use a reduced-motion-friendly observer.
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("show"));
+    }
+
+    // ACTIVE NAVIGATION: highlight the section currently being viewed.
+    const sections = document.querySelectorAll("main section[id]");
+    const navItems = document.querySelectorAll(".nav-link");
+
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navItems.forEach(link => {
+              const active = link.getAttribute("href") === `#${entry.target.id}`;
+              link.classList.toggle("active", active);
+            });
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+
+      sections.forEach(section => sectionObserver.observe(section));
+    }
+
+    // BACK TO TOP: show after scrolling and return smoothly to the top.
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("visible", window.scrollY > 350);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+
+    // AUTOMATIC COPYRIGHT YEAR.
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
